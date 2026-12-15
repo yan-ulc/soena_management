@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+.cache/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+android/.gradle/
+android/local.properties
+ios/Pods/
+credentials.json
+*.keystore
+*.jks

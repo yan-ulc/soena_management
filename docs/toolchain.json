@@ -1,0 +1,29 @@
+{
+  "status": "BLOCKED_P01_S00",
+  "verifiedAt": "2026-12-15",
+  "timezone": "Asia/Jakarta",
+  "target": {
+    "expoSdk": "58.0.0",
+    "reactNative": "0.88.x",
+    "react": "19.3.0",
+    "reactNativeWeb": "0.21.0",
+    "node": "22.13.x",
+    "pnpm": "10.x",
+    "jdk": "17",
+    "androidCompileSdk": 37,
+    "androidTargetSdk": 36
+  },
+  "localObserved": {
+    "node": "26.15.0",
+    "pnpm": "10.24.0",
+    "git": "2.49.0.windows.1",
+    "java": "missing",
+    "adb": "missing"
+  },
+  "sources": [
+    "https://docs.expo.dev/versions/v58.0.0/",
+    "https://expo.dev/sdk/58",
+    "https://clerk.com/docs/expo/getting-started/quickstart"
+  ],
+  "decision": "Do not install or scaffold dependencies until Node major, JDK and adb are corrected and exact package peer compatibility is verified."
+}
