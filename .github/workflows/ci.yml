@@ -23,7 +23,9 @@ jobs:
         with:
           node-version: 22.24.0
       - name: Activate pnpm
-        run: corepack install --global pnpm@10.24.0
+        run: |
+          corepack enable
+          corepack install --global pnpm@10.24.0
       - name: Frozen install
         run: pnpm install --frozen-lockfile
       - name: Blueprint structural audit
