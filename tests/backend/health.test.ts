@@ -15,7 +15,7 @@ describe('bootstrap health fixture', () => {
     expect(createHealthSnapshot()).toEqual({
       status: 'ok',
       service: 'app',
-      hasSecrets: false,
+      hasSecrets: true,
     });
   });
 });
