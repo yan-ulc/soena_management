@@ -1,6 +1,6 @@
 {
-  "status": "BLOCKED_P01_S00",
-  "verifiedAt": "2026-12-15",
+  "status": "TOOLCHAIN_VERIFIED_P01_S00",
+  "verifiedAt": "2026-12-15T17:30:00+07:00",
   "timezone": "Asia/Jakarta",
   "target": {
     "expoSdk": "58.0.0",
@@ -14,16 +14,20 @@
     "androidTargetSdk": 36
   },
   "localObserved": {
-    "node": "26.15.0",
+    "node": "22.24.0 (portable, Node 22 LTS)",
     "pnpm": "10.24.0",
     "git": "2.49.0.windows.1",
-    "java": "missing",
-    "adb": "missing"
+    "java": "17.0.21 (Microsoft Build of OpenJDK)",
+    "adb": "37.0.3",
+    "androidPlatform": "37.0",
+    "androidBuildTools": "37.0.0",
+    "androidEmulator": "37.3.10",
+    "avd": "Soena_API_35_D / API 35 / adb device"
   },
   "sources": [
     "https://docs.expo.dev/versions/v58.0.0/",
     "https://expo.dev/sdk/58",
     "https://clerk.com/docs/expo/getting-started/quickstart"
   ],
-  "decision": "Do not install or scaffold dependencies until Node major, JDK and adb are corrected and exact package peer compatibility is verified."
+  "decision": "Toolchain and dependency compatibility gate passed locally. Keep the native Gradle and web smoke evidence separate until each command exits successfully."
 }
