@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.24.0
+      - name: Activate pnpm
+        run: |
+          corepack enable
+          corepack install --global pnpm@10.24.0
+      - name: Frozen install
+        run: pnpm install --frozen-lockfile
+      - name: Blueprint structural audit
+        run: node tools/github_bootstrap.mjs --repo yan-ulc/soena_management --blueprint 'blueprint (9).md' --dry-run
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Backend tests
+        run: pnpm test:backend
+      - name: UI tests
+        run: pnpm test:ui -- --ci
